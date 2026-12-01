@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Configuração do JPA/Hibernate (substitui a antiga classe ConexaoBD) -->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="locadora">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entidades que o Hibernate vai transformar em tabelas -->
+        <class>model.Cliente</class>
+        <class>model.Administrador</class>
+        <class>model.Veiculo</class>
+        <class>model.Carro</class>
+        <class>model.Moto</class>
+        <class>model.Caminhonete</class>
+        <class>model.Acessorio</class>
+        <class>model.Aluguel</class>
+
+        <properties>
+            <!-- Conexão com o MySQL (createDatabaseIfNotExist cria o banco se ele não existir) -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/bd_locadora?createDatabaseIfNotExist=true"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="123456"/>
+
+            <!-- create = apaga e recria as tabelas a cada execução (bom para a demonstração).
+                 Troque por "update" para manter os dados entre uma execução e outra. -->
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
+
+            <!-- Mude para true para ver no console os comandos SQL gerados pelo Hibernate -->
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
