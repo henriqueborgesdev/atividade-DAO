@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Configuração do JPA/Hibernate (substitui a antiga classe ConexaoBD) -->
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
@@ -8,7 +7,6 @@
     <persistence-unit name="locadora">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
-        <!-- Entidades que o Hibernate vai transformar em tabelas -->
         <class>model.Cliente</class>
         <class>model.Administrador</class>
         <class>model.Veiculo</class>
@@ -19,18 +17,14 @@
         <class>model.Aluguel</class>
 
         <properties>
-            <!-- Conexão com o MySQL (createDatabaseIfNotExist cria o banco se ele não existir) -->
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
             <property name="jakarta.persistence.jdbc.url"
                       value="jdbc:mysql://localhost:3306/bd_locadora?createDatabaseIfNotExist=true"/>
             <property name="jakarta.persistence.jdbc.user" value="root"/>
             <property name="jakarta.persistence.jdbc.password" value="123456"/>
 
-            <!-- update = cria as tabelas que faltarem e MANTÉM os dados entre uma execução e outra.
-                 Troque por "create" se quiser começar com o banco vazio a cada execução. -->
             <property name="hibernate.hbm2ddl.auto" value="update"/>
 
-            <!-- Mude para true para ver no console os comandos SQL gerados pelo Hibernate -->
             <property name="hibernate.show_sql" value="false"/>
             <property name="hibernate.format_sql" value="true"/>
         </properties>

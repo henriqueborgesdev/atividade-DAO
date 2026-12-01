@@ -4,9 +4,8 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
 @Entity
-@DiscriminatorValue("CARRO") // valor gravado na coluna "tipo" da tabela veiculo
+@DiscriminatorValue("CARRO")
 public class Carro extends Veiculo {
-
     protected Carro() {
     }
 

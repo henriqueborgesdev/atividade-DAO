@@ -6,7 +6,6 @@ import jakarta.persistence.Entity;
 @Entity
 @DiscriminatorValue("MOTO")
 public class Moto extends Veiculo {
-
     protected Moto() {
     }
 
@@ -14,7 +13,6 @@ public class Moto extends Veiculo {
         super(modelo, placa, valorDiaria);
     }
 
-    // 10% de desconto para aluguéis de 7 dias ou mais
     @Override
     public double calcularValorAluguel(int dias) {
         double total = calcularValorBase(dias);

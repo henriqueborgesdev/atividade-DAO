@@ -7,13 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 
-// @MappedSuperclass: Pessoa não vira tabela; os atributos dela são herdados
-// pelas tabelas das classes filhas (cliente e administrador).
 @MappedSuperclass
 public abstract class Pessoa {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // o banco gera o ID (AUTO_INCREMENT)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -28,11 +25,9 @@ public abstract class Pessoa {
     @Column(nullable = false)
     private String email;
 
-    // @Embedded: as colunas de Endereco (rua, numero, cidade, estado) ficam na mesma tabela
     @Embedded
     private Endereco endereco;
 
-    // Construtor vazio exigido pelo JPA
     protected Pessoa() {
     }
 

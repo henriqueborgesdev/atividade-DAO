@@ -7,12 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Item extra que pode ser incluído no aluguel (GPS, cadeirinha de bebê...).
-// Um aluguel pode ter vários acessórios e um acessório aparece em vários aluguéis (N:N).
 @Entity
 @Table(name = "acessorio")
 public class Acessorio {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

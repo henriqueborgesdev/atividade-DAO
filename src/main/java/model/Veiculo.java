@@ -12,14 +12,11 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 
-// Herança no banco: Carro, Moto e Caminhonete ficam todos na tabela "veiculo".
-// A coluna "tipo" diz qual é a classe de cada linha (CARRO, MOTO ou CAMINHONETE).
 @Entity
 @Table(name = "veiculo")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo")
 public abstract class Veiculo implements Alugavel {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -36,7 +33,6 @@ public abstract class Veiculo implements Alugavel {
     @Column(nullable = false)
     private boolean disponivel;
 
-    // Construtor vazio exigido pelo JPA
     protected Veiculo() {
     }
 
@@ -95,7 +91,6 @@ public abstract class Veiculo implements Alugavel {
         disponivel = true;
     }
 
-    // Cada tipo de veículo calcula o aluguel do seu jeito (polimorfismo)
     @Override
     public abstract double calcularValorAluguel(int dias);
 }

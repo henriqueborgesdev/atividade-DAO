@@ -15,7 +15,6 @@ import model.Endereco;
 import model.Moto;
 import model.Veiculo;
 
-// Menu no console: tudo o que é cadastrado aqui é salvo no MySQL pelo Hibernate
 public class Main {
     private static final Scanner entrada = new Scanner(System.in);
     private static Locadora locadora;
@@ -54,10 +53,8 @@ public class Main {
                     default -> System.out.println("Opção inválida.");
                 }
             } catch (IllegalArgumentException | IllegalStateException e) {
-                // Erros das regras de negócio (campo vazio, veículo já alugado...)
                 System.out.println("Erro: " + e.getMessage());
             } catch (PersistenceException e) {
-                // Erros do banco (ex.: CPF, CNH ou placa repetidos)
                 System.out.println("Erro ao salvar no banco: verifique se o CPF, a CNH, a placa ou o nome já foram cadastrados.");
             }
         }
@@ -140,7 +137,6 @@ public class Main {
         }
         int dias = lerInteiro("Quantidade de dias: ");
 
-        // Escolha dos acessórios (relacionamento N:N)
         List<Acessorio> escolhidos = new ArrayList<>();
         List<Acessorio> acessorios = locadora.listarAcessorios();
         if (!acessorios.isEmpty()) {
@@ -178,8 +174,6 @@ public class Main {
                     a.getAcessorios().size(), a.getValorTotal(), a.getStatus());
         }
     }
-
-    // ---------- Leitura do teclado ----------
 
     private static String lerTexto(String mensagem) {
         String texto = lerTextoOpcional(mensagem);

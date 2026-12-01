@@ -7,11 +7,9 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "administrador")
 public class Administrador extends Pessoa {
-
     @Column(nullable = false, unique = true, length = 50)
     private String usuario;
 
-    // Construtor vazio exigido pelo JPA
     protected Administrador() {
     }
 

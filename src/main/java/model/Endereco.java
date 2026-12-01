@@ -2,8 +2,6 @@ package model;
 
 import jakarta.persistence.Embeddable;
 
-// OBJETO DE VALOR (@Embeddable): não tem ID nem tabela própria.
-// Os campos dele são gravados como colunas na tabela de quem o usa (cliente e administrador).
 @Embeddable
 public class Endereco {
     private String rua;
@@ -11,7 +9,6 @@ public class Endereco {
     private String cidade;
     private String estado;
 
-    // Construtor vazio exigido pelo JPA
     protected Endereco() {
     }
 

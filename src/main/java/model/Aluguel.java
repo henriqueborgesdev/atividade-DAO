@@ -19,13 +19,10 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "aluguel")
 public class Aluguel {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // LADO "MUITOS" do relacionamento bidirecional com Cliente.
-    // É este lado que cria a chave estrangeira "cliente_id" na tabela aluguel.
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
@@ -38,8 +35,6 @@ public class Aluguel {
     @JoinColumn(name = "administrador_id", nullable = false)
     private Administrador administrador;
 
-    // Relacionamento N:N. O @JoinTable cria a tabela intermediária "aluguel_acessorio"
-    // (colunas aluguel_id e acessorio_id) sem precisarmos de uma classe para ela.
     @ManyToMany
     @JoinTable(name = "aluguel_acessorio",
                joinColumns = @JoinColumn(name = "aluguel_id"),
@@ -52,12 +47,10 @@ public class Aluguel {
     @Column(name = "valor_total", nullable = false)
     private double valorTotal;
 
-    // Enum salvo como texto ("ATIVO"/"FINALIZADO") e não como número (0/1)
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatusAluguel status;
 
-    // Construtor vazio exigido pelo JPA
     protected Aluguel() {
     }
 
@@ -67,7 +60,6 @@ public class Aluguel {
             throw new IllegalArgumentException("Cliente, veículo e administrador são obrigatórios.");
         }
 
-        // Calcula antes de alugar: se os dias forem inválidos, o veículo não fica preso
         double valor = veiculo.calcularValorAluguel(quantidadeDias);
         for (Acessorio acessorio : acessorios) {
             valor += acessorio.getValorDiaria() * quantidadeDias;
