@@ -26,9 +26,9 @@
             <property name="jakarta.persistence.jdbc.user" value="root"/>
             <property name="jakarta.persistence.jdbc.password" value="123456"/>
 
-            <!-- create = apaga e recria as tabelas a cada execução (bom para a demonstração).
-                 Troque por "update" para manter os dados entre uma execução e outra. -->
-            <property name="hibernate.hbm2ddl.auto" value="create"/>
+            <!-- update = cria as tabelas que faltarem e MANTÉM os dados entre uma execução e outra.
+                 Troque por "create" se quiser começar com o banco vazio a cada execução. -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
 
             <!-- Mude para true para ver no console os comandos SQL gerados pelo Hibernate -->
             <property name="hibernate.show_sql" value="false"/>

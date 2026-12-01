@@ -14,11 +14,16 @@
 
 O banco `bd_locadora` e as tabelas são criados automaticamente pelo Hibernate.
 
+Ao rodar, aparece um **menu no console** para cadastrar clientes, veículos e acessórios,
+alugar, devolver e listar. Tudo fica salvo no MySQL (dá para conferir no DBeaver) e
+continua lá na próxima execução. Na primeira execução é criado um administrador padrão,
+que fica registrado como responsável pelos aluguéis.
+
 ## Estrutura
 
 ```
 src/main/java/
-├── Main.java            demonstração do CRUD completo
+├── Main.java            menu no console (cadastrar, alugar, devolver, listar)
 ├── Locadora.java        regras de negócio (alugar, devolver...)
 ├── model/               entidades (classes com anotações JPA)
 └── dao/                 acesso ao banco
